@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Reserva y pago - Caballo Aventura</title>
+
+<!-- Fuentes -->
+<link href="https://fonts.googleapis.com/css2?family=Orelega+One&family=Covered+By+Your+Grace&family=Roboto&display=swap" rel="stylesheet" />
+
+<!-- Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+
+<!-- flatpickr CSS -->
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+
+<!-- Stripe.js -->
+<script src="https://js.stripe.com/v3/"></script>
+
+<style>
+  body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background: #f8f5f2;
+    color: #4d2c1d;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: #4d2c1d;
+    color: #fff;
+    padding: 0.85rem 1.8rem;
+    font-weight: bold;
+    border-radius: 30px;
+    font-size: 1.4rem;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.3s ease, transform 0.3s ease;
+    margin: 2rem auto;
+    display: block;
+    max-width: 300px;
+    text-align: center;
+  }
+  .btn:hover {
+    background-color: #6b3e27;
+    transform: scale(1.05);
+  }
+
+  .site-header {
+    background: #4d2c1d;
+    padding: 1rem;
+    text-align: center;
+  }
+  .site-header .logo img {
+    max-width: 180px;
+    height: auto;
+  }
+
+  .hero {
+    text-align: center;
+    margin-top: 2rem;
+    font-family: 'Orelega One', sans-serif;
+    color: #4d2c1d;
+  }
+
+  /* Modal Background */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(77, 44, 29, 0.75);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+  }
+  .modal-overlay.active {
+    display: flex;
+    animation: fadeIn 0.3s ease forwards;
+  }
+
+  /* Modal box */
+  .modal {
+    background: white;
+    border-radius: 12px;
+    max-width: 800px;
+    width: 90%;
+    padding: 3rem 3rem 3rem 3rem;
+    box-shadow: 0 4px 15px rgba(77,44,29,0.15);
+    position: relative;
+    animation: slideDown 0.3s ease forwards;
+  }
+
+  /* Close button */
+  .modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 2rem;
+    color: #6b3e27;
+    cursor: pointer;
+    transition: color 0.3s ease;
+  }
+  .modal-close:hover {
+    color: #4d2c1d;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from {opacity: 0;}
+    to {opacity: 1;}
+  }
+  @keyframes slideDown {
+    from {
+      opacity: 0;
+      transform: translateY(-30px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .reserva-form {
+    font-family: 'Orelega One', sans-serif;
+    color: #4d2c1d;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.8rem 3rem;
+  }
+
+  /* H2 en toda la fila */
+  .reserva-form h2 {
+    font-family: 'Covered By Your Grace', cursive;
+    font-size: 2rem;
+    text-align: center;
+    margin-bottom: 2.5rem;
+    grid-column: 1 / -1;
+  }
+
+  /* Contenedor flex para label + icono */
+  .input-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+  .input-group label {
+    flex: 0 0 120px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    font-size: 1.1rem;
+    color: #4d2c1d;
+  }
+  .input-group label i {
+    color: #6b3e27;
+    font-size: 1.3rem;
+  }
+  .input-group input,
+  .input-group select {
+    flex: 1;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-family: 'Roboto', sans-serif;
+    font-size: 1rem;
+    transition: box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .input-group input:focus,
+  .input-group select:focus {
+    outline: none;
+    border-color: #6b3e27;
+    box-shadow: 0 0 6px rgba(107, 62, 39, 0.5);
+  }
+
+  /* Contenedor Stripe full width en 2 columnas */
+  .card-container {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-direction: column;
+  }
+  #card-element {
+    padding: 0.5rem 0.75rem;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    margin-bottom: 1rem;
+    font-size: 1rem;
+  }
+  #card-errors {
+    color: red;
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+  }
+
+  .mensaje-exito {
+    max-width: 800px;
+    margin: 2rem auto;
+    padding: 1.5rem;
+    border-radius: 10px;
+    background-color: #d4edda;
+    color: #155724;
+    font-family: 'Orelega One', sans-serif;
+    text-align: center;
+    font-size: 1.2rem;
+    display: none;
+  }
+
+  /* Label del campo tarjeta */
+  .card-label {
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    margin-bottom: 0.7rem;
+    font-size: 1.1rem;
+  }
+  .card-label i {
+    color: #6b3e27;
+    font-size: 1.3rem;
+  }
+
+  /* Responsive: Móvil - Una columna */
+  @media (max-width: 700px) {
+    .reserva-form {
+      grid-template-columns: 1fr;
+      padding: 0;
+    }
+    .input-group label {
+      flex: 0 0 110px;
+      font-size: 1rem;
+    }
+  }
+</style>
+</head>
+<body>
+
+<div class="site-header">
+  <div class="logo"><img src="logo.png" alt="Caballo Aventura Logo" /></div>
+</div>
+
+<section class="hero">
+  <h1>Reserva tu ruta a caballo</h1>
+  <button class="btn" id="abrir-modal">
+    <i class="fa-regular fa-calendar-check"></i> Abrir formulario de reserva
+  </button>
+</section>
+
+<!-- Modal -->
+<div class="modal-overlay" id="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="modal-title" tabindex="-1">
+  <div class="modal" role="document">
+    <button class="modal-close" id="cerrar-modal" aria-label="Cerrar formulario">&times;</button>
+    <form class="reserva-form" id="reserva-form" novalidate>
+      <h2 id="modal-title">Formulario de Reserva</h2>
+
+      <div class="input-group">
+        <label for="fecha"><i class="fa-regular fa-calendar"></i> Fecha</label>
+        <input type="text" id="fecha" name="fecha" placeholder="Selecciona fecha" required autocomplete="off" />
+      </div>
+
+      <div class="input-group">
+        <label for="hora"><i class="fa-regular fa-clock"></i> Hora</label>
+        <select id="hora" name="hora" disabled required>
+          <option value="">Selecciona fecha primero</option>
+        </select>
+      </div>
+
+      <div class="input-group">
+        <label for="nombre"><i class="fa-regular fa-user"></i> Nombre completo</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Tu nombre" required autocomplete="name" />
+      </div>
+
+      <div class="input-group">
+        <label for="email"><i class="fa-regular fa-envelope"></i> Correo electrónico</label>
+        <input type="email" id="email" name="email" placeholder="correo@ejemplo.com" required autocomplete="email" />
+      </div>
+
+      <div class="input-group">
+        <label for="personas"><i class="fa-solid fa-users"></i> Nº de personas</label>
+        <select id="personas" name="personas" required>
+          <option value="" disabled selected>Selecciona</option>
+          <option value="1">1 persona</option>
+          <option value="2">2 personas</option>
+          <option value="3">3 personas</option>
+          <option value="4">4 personas</option>
+        </select>
+      </div>
+
+      <div class="card-container">
+        <label for="card-element" class="card-label"><i class="fa-solid fa-credit-card"></i> Datos de la tarjeta</label>
+        <div id="card-element"></div>
+        <div id="card-errors" role="alert"></div>
+      </div>
+
+      <button type="submit" class="btn" id="submit-button">
+        <i class="fa-solid fa-check"></i> Confirmar reserva y pagar
+      </button>
+    </form>
+  </div>
+</div>
+
+<div class="mensaje-exito" id="mensaje-exito"></div>
+
+<!-- flatpickr JS -->
+<script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+
+<script>
+  // Modal open/close
+  const abrirModalBtn = document.getElementById('abrir-modal');
+  const modalOverlay = document.getElementById('modal-overlay');
+  const cerrarModalBtn = document.getElementById('cerrar-modal');
+  const form = document.getElementById('reserva-form');
+  const mensajeExito = document.getElementById('mensaje-exito');
+  const submitButton = document.getElementById('submit-button');
+  const cardErrors = document.getElementById('card-errors');
+
+  abrirModalBtn.addEventListener('click', () => {
+    modalOverlay.classList.add('active');
+    form.reset();
+    card.clear();
+    document.getElementById('hora').innerHTML = '<option value="">Selecciona fecha primero</option>';
+    document.getElementById('hora').disabled = true;
+    mensajeExito.style.display = 'none';
+    submitButton.disabled = false;
+    submitButton.innerHTML = '<i class="fa-solid fa-check"></i> Confirmar reserva y pagar';
+    // Focus en el primer campo
+    document.getElementById('fecha').focus();
+  });
+
+  cerrarModalBtn.addEventListener('click', () => {
+    modalOverlay.classList.remove('active');
+  });
+
+  // Cerrar modal con click fuera del contenido
+  modalOverlay.addEventListener('click', (e) => {
+    if (e.target === modalOverlay) {
+      modalOverlay.classList.remove('active');
+    }
+  });
+
+  // Cerrar modal con tecla ESC
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modalOverlay.classList.contains('active')) {
+      modalOverlay.classList.remove('active');
+    }
+  });
+
+  // flatpickr configuración
+  flatpickr("#fecha", {
+    minDate: "today",
+    dateFormat: "Y-m-d",
+    disableMobile: "true",
+    onChange: function(selectedDates, dateStr, instance) {
+      if (!dateStr) {
+        document.getElementById('hora').innerHTML = '<option value="">Selecciona fecha primero</option>';
+        document.getElementById('hora').disabled = true;
+        return;
+      }
+      const horarios = ["10:00", "12:00", "14:00", "16:00"];
+      const horaSelect = document.getElementById('hora');
+      horaSelect.innerHTML = horarios.map(h => `<option value="${h}">${h}</option>`).join('');
+      horaSelect.disabled = false;
+    }
+  });
+
+  // Stripe setup
+  const stripe = Stripe('pk_test_XXXXXXXXXXXXXXXXXXXXXXXXXXXX');
+  const elements = stripe.elements();
+  const card = elements.create('card', {hidePostalCode: true});
+  card.mount('#card-element');
+
+  // Form submit
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    submitButton.disabled = true;
+    submitButton.textContent = 'Procesando...';
+
+    if (!form.fecha.value || !form.hora.value || !form.nombre.value || !form.email.value || !form.personas.value) {
+      alert('Por favor rellena todos los campos.');
+      submitButton.disabled = false;
+      submitButton.innerHTML = '<i class="fa-solid fa-check"></i> Confirmar reserva y pagar';
+      return;
+    }
+
+    const {error, token} = await stripe.createToken(card);
+
+    if (error) {
+      cardErrors.textContent = error.message;
+      submitButton.disabled = false;
+      submitButton.innerHTML = '<i class="fa-solid fa-check"></i> Confirmar reserva y pagar';
+      return;
+    }
+
+    modalOverlay.classList.remove('active');
+
+    mensajeExito.style.display = 'block';
+    mensajeExito.innerHTML = `
+      <strong>¡Reserva confirmada!</strong><br>
+      Fecha: ${form.fecha.value}<br>
+      Hora: ${form.hora.value}<br>
+      Nombre: ${form.nombre.value}<br>
+      Email: ${form.email.value}<br>
+      Personas: ${form.personas.value}<br>
+      Token Stripe: ${token.id}
+    `;
+
+    form.reset();
+    card.clear();
+    document.getElementById('hora').disabled = true;
+
+    submitButton.disabled = false;
+    submitButton.innerHTML = '<i class="fa-solid fa-check"></i> Confirmar reserva y pagar';
+  });
+</script>
+
+</body>
+</html>

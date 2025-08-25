@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Caballo Aventura - Rutas a Caballo en Mijas</title>
+
+  <!-- META SEO -->
+  <meta name="description" content="Descubre rutas a caballo en Mijas con Caballo Aventura. Conecta con la naturaleza, disfruta de paseos únicos y vive una experiencia ecuestre inolvidable." />
+  <meta name="keywords" content="caballos Mijas, rutas a caballo, paseos ecuestres, naturaleza, clases de equitación, confianza con caballos, turismo rural Mijas" />
+  <meta name="author" content="Caballo Aventura" />
+  <meta name="robots" content="index, follow" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Caballo Aventura - Rutas a Caballo en Mijas" />
+  <meta property="og:description" content="Vive una experiencia ecuestre en plena naturaleza. Caballo Aventura en Mijas te espera." />
+  <meta property="og:image" content="https://caballoaventura.com/imagen-compartir.jpg" />
+  <meta property="og:url" content="https://caballoaventura.com" />
+  <meta property="og:type" content="website" />
+
+  <!-- Favicon -->
+  <link rel="icon" type="image/png" href="favicon.png" />
+
+  <!-- Fuentes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Orelega+One&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet" />
+
+  <!-- flatpickr CSS (used por el modal de reservas) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css" />
+
+  <!-- Tus estilos principales -->
+  <link rel="stylesheet" href="styles.css" />
+
+   
+</head>
+<body>
+
+  <!-- Menú inferior fijo -->
+  <nav class="menu-container" role="navigation" aria-label="Menú principal">
+    <a href="#inicio" class="active"><i class="fas fa-home"></i><span>Inicio</span></a>
+    <a href="#aventura"><i class="fas fa-horse"></i><span>Aventura</span></a>
+    <a href="#galeria"><i class="fas fa-images"></i><span>Galería</span></a>
+    <a href="#historia"><i class="fas fa-book"></i><span>Historia</span></a>
+    <a href="#contacto"><i class="fas fa-envelope"></i><span>Contacto</span></a>
+  </nav>
+
+  <!-- Header -->
+  <header id="site-header" class="site-header" role="banner" aria-label="Encabezado de Caballo Aventura">
+    <div class="logo">
+      <img src="logo.png" alt="Caballo Aventura" loading="lazy" />
+    </div>
+  </header>
+
+  <!-- Contenido principal -->
+  <main>
+    <!-- Inicio -->
+    <section id="inicio" class="hero" aria-label="Sección de inicio">
+      <h1>Sumérgete En La Naturaleza<br />Con Nuestras Rutas a Caballo En Mijas</h1>
+      <!-- conservamos href a #contacto como fallback si JS está deshabilitado -->
+      <a href="#contacto" id="abrir-modal" class="btn">Visítanos ➝</a>
+      <div class="hero-image" role="img" aria-label="Imagen de caballo en la naturaleza"></div>
+    </section>
+
+    <!-- Servicios / Aventura -->
+    <section id="aventura" class="services" aria-label="Sección de aventura y servicios">
+      <p class="subheading">Vive Una Experiencia a Caballo en Mijas</p>
+      <h2>Experiencia Ecuestre Para Cada Aventurero</h2>
+      <div class="service-columns">
+        <article class="service" aria-labelledby="servicio-rutas">
+          <div class="icon brown contenedor">
+            <img class="imagen" src="icono-rutasacaballo.png" alt="Rutas a Caballo" />
+          </div>
+          <h3 id="servicio-rutas">Rutas a Caballo</h3>
+          <p>Paseos tranquilos hasta aventuras desafiantes, te llevamos en un viaje único, conectándote con la naturaleza.</p>
+        </article>
+        <article class="service" aria-labelledby="servicio-clases">
+          <div class="icon green contenedor">
+            <img class="imagen" src="clases-de-equitacion.png" alt="Clases de Equitación" />
+          </div>
+          <h3 id="servicio-clases">Clases de Equitación</h3>
+          <p>Aprende a montar o perfecciona tus habilidades con nuestras clases de equitación personalizadas.</p>
+        </article>
+        <article class="service" aria-labelledby="servicio-confianza">
+          <div class="icon orange contenedor">
+            <img class="imagen" src="herradura.png" alt="Confianza con el Caballo" />
+          </div>
+          <h3 id="servicio-confianza">Confianza y Conexión</h3>
+          <p>Fortalece tu vínculo con el caballo a través de experiencias emocionales y naturales.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- Galería -->
+    <section id="galeria" class="galeria-section" aria-label="Galería de fotos de rutas a caballo">
+      <header class="galeria-header">
+        <p class="subheading">Descubre Nuestros Paseos</p>
+        <h2>Galería de Aventuras</h2>
+      </header>
+      <div class="galeria-grid">
+        <!-- imágenes... (se mantienen) -->
+        <div class="galeria-item"><img src="familia-caballos.jpg" alt="Rutas a caballo en Familia" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="caballo-galopando-sendero-tierra.jpg" alt="Paseo a Caballo en Mijas" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="caballo-trotando-sendero-natural.jpg" alt="Caballo Trotando en Mijas" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="grupo-jinetes-ruta-atardecer.jpg" alt="Atardecer a Caballo en Mijas" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="paisaje-montana-caballo-jinete.jpg" alt="Paisaje Mijas Caballo" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="paisaje-natural-caballos-montanas.jpg" alt="Paisaje Montañas Fuengirola" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="paseo-caballo-caminos-rurales-andalucia.jpg" alt="Caminos Rurales" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="ruta-caballo-campo-mijas.jpg" alt="Ruta Campo de Mijas" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="ruta-caballo-vistas-panoramicas-costa.jpg" alt="Ruta con Vistas a Mijas" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="rutas-caballo-principiantes-mijas.jpg" alt="Ruta para Principiantes" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="turistas-ruta-caballo-mijas.jpg" alt="Turista ruta Mijas" loading="lazy" onclick="abrirModal(this)" /></div>
+        <div class="galeria-item"><img src="ruta-fuengirola.jpg" alt="Ruta a Caballo en Fuengirola" loading="lazy" onclick="abrirModal(this)" /></div>
+      </div>
+    </section>
+
+    <!-- Modal de galería existente (se mantiene tal cual) -->
+    <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="img-ampliada">
+      <button class="cerrar" aria-label="Cerrar modal" onclick="cerrarModal()">&times;</button>
+      <img class="modal-contenido" id="img-ampliada" alt="">
+    </div>
+
+    <!-- Sección historia -->
+    <section id="historia" class="historia-section" aria-label="Sección historia de Caballo Aventura">
+      <div class="historia-container">
+        <div class="historia-img">
+          <img src="imagen-historia.png" alt="Caballo Aventura" loading="lazy" />
+        </div>
+        <article class="historia-texto">
+          <p class="subheading">Quiénes Somos</p>
+          <h2>Conectando a Las Personas Con La Naturaleza</h2>
+          <p>
+            En Caballo Aventura, nos apasiona conectar a las personas con la naturaleza a través de nuestras excepcionales rutas a caballo.
+            Somos más que un servicio, somos una comunidad de amantes de la equitación que busca brindar experiencias únicas y memorables.
+          </p>
+          <a href="tel:+34623212272" class="btn-contacto">CONTACTAR</a>
+        </article>
+      </div>
+    </section>
+
+     <!-- Google Analytics y Elfsight (se conservan) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+  <script src="https://static.elfsight.com/platform/platform.js" async></script>
+  <div class="elfsight-app-23495aa4-31b5-425a-a221-a2b581879c30" data-elfsight-app-lazy></div>
+
+    <!-- Contacto -->
+    <section id="contacto" class="services contacto" aria-label="Sección de contacto">
+      <p class="subheading">Contacto</p>
+      <h2>¿Hablamos?</h2>
+      <div class="service-columns">
+        <div class="service">
+          <div class="icon brown">
+            <img src="pin.png" alt="Ubicación">
+          </div>
+          <h3>Ubicación</h3>
+          <p>Diseminado Chaparral, nº 328<br>29649 Mijas</p>
+        </div>
+        <div class="service">
+          <div class="icon green">
+            <img src="email.png" alt="Correo">
+          </div>
+          <h3>Email</h3>
+          <p><a href="mailto:info@caballoaventura.com">info@caballoaventura.com</a></p>
+        </div>
+        <div class="service">
+          <div class="icon orange">
+            <img src="phone-call.png" alt="Teléfono">
+          </div>
+          <h3>Teléfono</h3>
+          <p><a href="tel:+34623212272">+34 623 21 22 72</a></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Mapa -->
+    <section class="mapa-section" aria-label="Mapa de Caballo Aventura">
+      <iframe
+        src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3205.5602845179283!2d-4.664130823938908!3d36.54060137232237!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd72e312212af6fb%3A0xb852941dac6be8a1!2sCaballo%20Aventura!5e0!3m2!1ses!2ses!4v1754325230198!5m2!1ses!2ses"
+        width="600" height="450" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade">
+      </iframe>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="footer-content">
+      <img src="logo.png" class="footer-logo" alt="Logo Caballo Aventura" loading="lazy" />
+      <p>&copy; 2025 Caballo Aventura · Mijas, España</p>
+      <div class="social-icons">
+        <a href="https://www.facebook.com/caballoaventura" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+        <a href="https://www.instagram.com/caballoaventura" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+        <a href="mailto:info@caballoaventura.com" aria-label="Correo electrónico"><i class="fas fa-envelope"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Botón flotante de WhatsApp -->
+  <a href="https://wa.me/34623212272" class="whatsapp-float" target="_blank" rel="noopener noreferrer" aria-label="Chat en WhatsApp">
+    <img src="https://cdn-icons-png.flaticon.com/512/733/733585.png" alt="WhatsApp" loading="lazy">
+  </a>
+
+  <!-- Modal de Reserva (insertado antes de los scripts) -->
+  <div class="resv-overlay" id="resv-overlay" role="dialog" aria-modal="true" aria-labelledby="resv-title" tabindex="-1">
+    <div class="resv-modal" role="document">
+      <button class="resv-close" id="resv-close" aria-label="Cerrar formulario">&times;</button>
+      <form class="resv-form" id="resv-form" novalidate>
+        <h2 id="resv-title">Formulario de Reserva</h2>
+
+        <div class="resv-input-group">
+          <label for="resv-fecha"><i class="fa-regular fa-calendar"></i> Fecha</label>
+          <input type="text" id="resv-fecha" name="fecha" placeholder="Selecciona fecha" required autocomplete="off" />
+        </div>
+
+        <div class="resv-input-group">
+          <label for="resv-hora"><i class="fa-regular fa-clock"></i> Hora</label>
+          <select id="resv-hora" name="hora" disabled required>
+            <option value="">Selecciona fecha primero</option>
+          </select>
+        </div>
+
+        <div class="resv-input-group">
+          <label for="resv-nombre"><i class="fa-regular fa-user"></i> Nombre completo</label>
+          <input type="text" id="resv-nombre" name="nombre" placeholder="Tu nombre" required autocomplete="name" />
+        </div>
+
+        <div class="resv-input-group">
+          <label for="resv-email"><i class="fa-regular fa-envelope"></i> Correo electrónico</label>
+          <input type="email" id="resv-email" name="email" placeholder="correo@ejemplo.com" required autocomplete="email" />
+        </div>
+
+        <div class="resv-input-group">
+          <label for="resv-personas"><i class="fa-solid fa-users"></i> Nº de personas</label>
+          <select id="resv-personas" name="personas" required>
+            <option value="" disabled selected>Selecciona</option>
+            <option value="1">1 persona</option>
+            <option value="2">2 personas</option>
+            <option value="3">3 personas</option>
+            <option value="4">4 personas</option>
+          </select>
+        </div>
+
+        <button type="submit" class="btn resv-submit" id="resv-submit"><i class="fa-solid fa-check"></i> Confirmar reserva y pagar</button>
+      </form>
+    </div>
+  </div>
+
+  <div class="resv-success" id="resv-success"></div>
+
+ 
+
+  <!-- Scripts de la web (galería, menú, header hide) - mantenemos tu JS original y lo dejamos intacto -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      const menuLinks = document.querySelectorAll('.menu-container a');
+      const sections = Array.from(menuLinks)
+        .map(link => link.getAttribute('href')?.startsWith('#') ? document.querySelector(link.getAttribute('href')) : null);
+
+      function updateActiveLink() {
+        const scrollMiddle = window.scrollY + window.innerHeight / 2;
+        let activeIndex = 0;
+
+        sections.forEach((section, index) => {
+          if (section && scrollMiddle >= section.offsetTop && scrollMiddle < section.offsetTop + section.offsetHeight) {
+            activeIndex = index;
+          }
+        });
+
+        menuLinks.forEach(link => link.classList.remove('hovered', 'active'));
+        if (menuLinks[activeIndex]) menuLinks[activeIndex].classList.add('hovered', 'active');
+      }
+
+      menuLinks.forEach(link => {
+        link.addEventListener('click', (e) => {
+          const href = link.getAttribute('href');
+          if (href?.startsWith('#')) {
+            e.preventDefault();
+            const target = document.querySelector(href);
+            if (target) window.scrollTo({ top: target.offsetTop, behavior: 'smooth' });
+            menuLinks.forEach(l => l.classList.remove('hovered', 'active'));
+            link.classList.add('hovered', 'active');
+          }
+        });
+      });
+
+      window.addEventListener('scroll', updateActiveLink);
+      updateActiveLink();
+    });
+  </script>
+
+  <script>
+    function abrirModal(imagen) {
+      const modal = document.getElementById('modal');
+      const imgAmpliada = document.getElementById('img-ampliada');
+      const cerrarBtn = document.querySelector('.cerrar');
+      modal.style.display = 'block';
+      imgAmpliada.src = imagen.src;
+      imgAmpliada.alt = imagen.alt;
+      cerrarBtn.focus();
+    }
+
+    function cerrarModal() {
+      const modal = document.getElementById('modal');
+      modal.style.display = 'none';
+    }
+
+    document.addEventListener('keydown', (event) => {
+      if (event.key === 'Escape') cerrarModal();
+    });
+  </script>
+
+  <script>
+    let ultimaPosicion = window.scrollY;
+    const header = document.getElementById('site-header');
+
+    window.addEventListener('scroll', () => {
+      const posicionActual = window.scrollY;
+
+      if (posicionActual < ultimaPosicion) {
+        header.classList.add('mostrar');
+      } else {
+        header.classList.remove('mostrar');
+      }
+
+      ultimaPosicion = posicionActual;
+    });
+  </script>
+
+
+  <!-- JS: lógica del modal de reservas (aislada y segura) -->
+<script>
+document.addEventListener('DOMContentLoaded', () => {
+  const openBtn = document.getElementById('abrir-modal');
+  const overlay = document.getElementById('resv-overlay');
+  const closeBtn = document.getElementById('resv-close');
+  const form = document.getElementById('resv-form');
+  const successBox = document.getElementById('resv-success');
+  const submitBtn = document.getElementById('resv-submit');
+  const horaSelect = document.getElementById('resv-hora');
+
+  // Open modal
+  openBtn.addEventListener('click', (e) => {
+    if (openBtn.getAttribute('href') === '#contacto') e.preventDefault();
+    overlay.classList.add('active');
+    document.body.style.overflow = 'hidden';
+    form.reset();
+    horaSelect.innerHTML = '<option value="">Selecciona fecha primero</option>';
+    horaSelect.disabled = true;
+    successBox.style.display = 'none';
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Confirmar reserva';
+    const f = document.getElementById('resv-fecha'); if (f) f.focus();
+  });
+
+  function closeResv() {
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+  }
+
+  closeBtn.addEventListener('click', closeResv);
+  overlay.addEventListener('click', (e) => { if (e.target === overlay) closeResv(); });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && overlay.classList.contains('active')) closeResv();
+  });
+
+  // flatpickr
+  flatpickr('#resv-fecha', {
+    minDate: 'today',
+    dateFormat: 'Y-m-d',
+    disableMobile: true,
+    onChange: function(selectedDates, dateStr) {
+      if (!dateStr) {
+        horaSelect.innerHTML = '<option value="">Selecciona fecha primero</option>';
+        horaSelect.disabled = true;
+        return;
+      }
+      const horarios = ['10:00', '12:00', '14:00', '16:00'];
+      horaSelect.innerHTML = horarios.map(h => `<option value="${h}">${h}</option>`).join('');
+      horaSelect.disabled = false;
+    }
+  });
+
+  // Submit sin Stripe
+  form.addEventListener('submit', (e) => {
+    e.preventDefault();
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Procesando...';
+
+    const fecha = form.querySelector('[name="fecha"]').value;
+    const hora = form.querySelector('[name="hora"]').value;
+    const nombre = form.querySelector('[name="nombre"]').value;
+    const email = form.querySelector('[name="email"]').value;
+    const personas = form.querySelector('[name="personas"]').value;
+
+    if (!fecha || !hora || !nombre || !email || !personas) {
+      alert('Por favor rellena todos los campos.');
+      submitBtn.disabled = false;
+      submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Confirmar reserva';
+      return;
+    }
+
+    // Aquí enviarías los datos al servidor si quieres guardarlos
+    closeResv();
+
+    successBox.style.display = 'block';
+    successBox.innerHTML = `
+      <strong>¡Reserva confirmada!</strong><br>
+      Fecha: ${fecha}<br>
+      Hora: ${hora}<br>
+      Nombre: ${nombre}<br>
+      Email: ${email}<br>
+      Personas: ${personas}
+    `;
+
+    form.reset();
+    horaSelect.disabled = true;
+
+    submitBtn.disabled = false;
+    submitBtn.innerHTML = '<i class="fa-solid fa-check"></i> Confirmar reserva';
+  });
+});
+</script>
+
+
+</body>
+</html>
